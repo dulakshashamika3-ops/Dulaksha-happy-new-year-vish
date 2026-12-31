@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>දුලක්ෂ ගැන ඔයා කොච්චර දන්නවද? 🎉</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Sinhala & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+            background: radial-gradient(ellipse at bottom, #1b1443 0%, #09061a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #ffffff;
+        }
+
+        .english-font {
+            font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 215, 0, 0.05);
+        }
+
+        /* Gold Shimmer Text */
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* Glowing Happy New Year Banner */
+        .glow-banner {
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 25px rgba(255, 165, 0, 0.6), 0 0 40px rgba(255, 69, 0, 0.4);
+            animation: pulse-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            from { transform: scale(1); filter: brightness(1); }
+            to { transform: scale(1.04); filter: brightness(1.2); }
+        }
+
+        /* Animated Background Stars & Celebration Canvas */
+        #stars-canvas, #celebration-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #stars-canvas { z-index: 0; }
+        #celebration-canvas { z-index: 50; }
+
+        /* Screen transitions */
+        .screen {
+            display: none;
+            animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Option Button Hover */
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:not(:disabled):hover {
+            transform: translateY(-2px);
+            border-color: rgba(250, 204, 21, 0.8);
+            background: rgba(255, 255, 255, 0.14);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 relative">
+
+    <!-- Background Stars Canvas -->
+    <canvas id="stars-canvas"></canvas>
+    <!-- Fireworks & Confetti Canvas -->
+    <canvas id="celebration-canvas"></canvas>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-xl mx-auto">
+
+        <!-- 1. WELCOME SCREEN -->
+        <section id="welcome-screen" class="screen active glass-card rounded-3xl p-6 sm:p-10 text-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-tr from-amber-500/20 to-purple-500/30 border border-amber-400/40 mb-5 shadow-lg animate-bounce">
+                <span class="text-4xl">🎆</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold gold-text leading-snug mb-4">
+                දුලක්ෂ ගැන ඔයා කොච්චර දන්නවද?
+            </h1>
+
+            <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-8">
+                අලුත් අවුරුද්දට සුබ පතන්න කලින්, දුලක්ෂ ගැන තියෙන මේ පුංචි ප්‍රශ්න 5ට හරි උත්තර දෙන්න පුළුවන්ද කියලා බලමු! ✨
+            </p>
+
+            <button id="start-btn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-slate-950 font-extrabold text-lg sm:text-xl shadow-lg shadow-amber-500/30 hover:shadow-amber-400/50 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer">
+                පටන් ගමු! 🚀
+            </button>
+        </section>
+
+        <!-- 2. QUIZ SCREEN -->
+        <section id="quiz-screen" class="screen glass-card rounded-3xl p-6 sm:p-8">
+            <!-- Header: Counter & Progress -->
+            <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-amber-300 mb-2">
+                <span id="question-counter">ප්‍රශ්නය 1 / 5</span>
+                <span id="score-pill" class="bg-amber-400/15 border border-amber-400/30 px-3 py-1 rounded-full">ලකුණු: 0</span>
+            </div>
+
+            <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden mb-6">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-yellow-300 to-pink-500 transition-all duration-500 rounded-full" style="width: 20%;"></div>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-white leading-relaxed mb-6">
+                ප්‍රශ්නය මෙතැනට එයි...
+            </h2>
+
+            <!-- Options Grid -->
+            <div id="options-container" class="flex flex-col gap-3 mb-5">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- Feedback Message -->
+            <div id="feedback-box" class="hidden rounded-2xl p-3.5 text-center font-semibold text-sm sm:text-base mb-5 border">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" class="hidden w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-extrabold text-base sm:text-lg shadow-lg hover:scale-[1.01] active:scale-[0.98] transition-all cursor-pointer">
+                ඊළඟ ප්‍රශ්නය ➔
+            </button>
+        </section>
+
+        <!-- 3. FINAL CELEBRATION SCREEN -->
+        <section id="result-screen" class="screen glass-card rounded-3xl p-6 sm:p-10 text-center">
+            <div class="mb-3">
+                <span class="inline-block text-5xl sm:text-6xl animate-bounce">🥳</span>
+            </div>
+
+            <!-- Score Display -->
+            <div class="inline-block bg-white/10 border border-amber-400/40 rounded-full px-6 py-2 mb-4">
+                <span id="final-score-text" class="text-lg sm:text-xl font-extrabold text-amber-300">
+                    ඔයාගේ ලකුණු: 5 / 5
+                </span>
+            </div>
+
+            <!-- Score-based Personalized Message from Dulaksha -->
+            <p id="result-message" class="text-slate-100 text-base sm:text-lg leading-relaxed mb-6 px-2">
+                <!-- Populated via JS -->
+            </p>
+
+            <!-- Big Glowing Happy New Year Banner -->
+            <div class="my-6 py-5 px-4 rounded-2xl bg-gradient-to-br from-purple-900/70 via-indigo-900/70 to-slate-900/80 border border-amber-400/50 shadow-inner">
+                <h1 class="english-font text-3xl sm:text-5xl font-extrabold gold-text glow-banner mb-3">
+                    Happy New Year! 🎆✨
+                </h1>
+                <p class="text-amber-100 font-semibold text-base sm:text-lg leading-relaxed">
+                    දුලක්ෂගෙන් ඔයාටත් පවුලේ සැමටත් සුබම සුබ අලුත් අවුරුද්දක් වේවා!
+                </p>
+            </div>
+
+            <button id="play-again-btn" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-slate-950 font-extrabold text-base sm:text-lg shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer mt-4">
+                🔄 නැවත උත්සාහ කරන්න
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           1. HARDCODED QUIZ DATA FOR DULAKSHA (NON-EDITABLE)
+           ========================================================= */
+        const quizQuestions = [
+            {
+                question: 'දුලක්ෂ වැඩියෙන්ම කැමති කෑම මොකක්ද?',
+                options: ['කොත්තු', 'ෆ්‍රයිඩ් රයිස්', 'බිරියානි', 'රයිස් ඇන්ඩ් කරි'],
+                correctIndex: 1 // ෆ්‍රයිඩ් රයිස්
+            },
+            {
+                question: 'දුලක්ෂ නිවාඩු දවසකට වැඩියෙන්ම කරන්න කැමති මොකක්ද?',
+                options: ['නිදාගන්න එක', 'ෆිල්ම් බලන එක', 'ඇවිදින්න යන එක', 'ගේම් ගහන එක'],
+                correctIndex: 3 // ගේම් ගහන එක
+            },
+            {
+                question: 'දුලක්ෂ වැඩියෙන්ම කැමති පාට මොකක්ද?',
+                options: ['දම්', 'නිල්', 'රතු', 'සුදු'],
+                correctIndex: 0 // දම්
+            },
+            {
+                question: 'දුලක්ෂට තරහා ගියාම දුලක්ෂ මොකද කරන්නේ?',
+                options: ['සද්ද නැතුව ඉන්නවා', 'කෑගහනවා', 'අඬනවා', 'කෑම කනවා'],
+                correctIndex: 0 // සද්ද නැතුව ඉන්නවා
+            },
+            {
+                question: 'දුලක්ෂගේ වැඩියෙන්ම කැමති වෙලාව මොකක්ද?',
+                options: ['රෑ', 'උදේ', 'දවල්', 'හවස'],
+                correctIndex: 0 // රෑ
+            }
+        ];
+
+        const correctReactions = [
+            'නියමයි! ඔයා දුලක්ෂව හොඳටම දන්නවා! 🎉',
+            'හරියටම හරි! නියම යාළුවෙක් තමයි! 😄',
+            'සුපිරි! ඔයාට පට්ට මතකයක් තියෙන්නේ! 🌟',
+            'අන්න හරි! ඔයා දිනුම්! ✨'
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+        let fireworksActive = false;
+
+        /* =========================================================
+           2. NAVIGATION HELPERS
+           ========================================================= */
+        const screens = {
+            welcome: document.getElementById('welcome-screen'),
+            quiz: document.getElementById('quiz-screen'),
+            result: document.getElementById('result-screen')
+        };
+
+        function showScreen(name) {
+            Object.values(screens).forEach(s => s.classList.remove('active'));
+            screens[name].classList.add('active');
+            if (name !== 'result') {
+                stopCelebration();
+            }
+        }
+
+        /* =========================================================
+           3. QUIZ LOGIC
+           ========================================================= */
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            answered = false;
+            showScreen('quiz');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answered = false;
+            const total = quizQuestions.length;
+            const q = quizQuestions[currentQuestionIndex];
+
+            document.getElementById('question-counter').textContent = `ප්‍රශ්නය ${currentQuestionIndex + 1} / ${total}`;
+            document.getElementById('score-pill').textContent = `ලකුණු: ${score}`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestionIndex + 1) / total) * 100}%`;
+            document.getElementById('question-text').textContent = q.question;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full text-left p-4 rounded-2xl bg-white/10 border border-white/20 text-white font-semibold text-sm sm:text-base flex items-center gap-3 cursor-pointer';
+                
+                const badge = document.createElement('span');
+                badge.className = 'w-7 h-7 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center text-xs font-bold shrink-0';
+                badge.textContent = ['A', 'B', 'C', 'D'][idx] || idx + 1;
+
+                const label = document.createElement('span');
+                label.textContent = optText;
+
+                btn.appendChild(badge);
+                btn.appendChild(label);
+                btn.addEventListener('click', () => handleAnswer(idx, btn));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedIdx, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const q = quizQuestions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('#options-container button');
+            const feedbackBox = document.getElementById('feedback-box');
+            const nextBtn = document.getElementById('next-btn');
+
+            buttons.forEach(b => b.disabled = true);
+
+            const isCorrect = selectedIdx === q.correctIndex;
+
+            if (isCorrect) {
+                score++;
+                selectedBtn.classList.remove('bg-white/10', 'border-white/20');
+                selectedBtn.classList.add('bg-emerald-500/30', 'border-emerald-400', 'text-emerald-100');
+                feedbackBox.className = 'rounded-2xl p-3.5 text-center font-semibold text-sm sm:text-base mb-5 border bg-emerald-500/20 border-emerald-400/50 text-emerald-200';
+                feedbackBox.textContent = correctReactions[Math.floor(Math.random() * correctReactions.length)];
+            } else {
+                selectedBtn.classList.remove('bg-white/10', 'border-white/20');
+                selectedBtn.classList.add('bg-rose-500/30', 'border-rose-400', 'text-rose-100');
+                
+                // Highlight the correct answer
+                if (buttons[q.correctIndex]) {
+                    buttons[q.correctIndex].classList.remove('bg-white/10', 'border-white/20');
+                    buttons[q.correctIndex].classList.add('bg-emerald-500/25', 'border-emerald-400', 'text-emerald-100');
+                }
+
+                feedbackBox.className = 'rounded-2xl p-3.5 text-center font-semibold text-sm sm:text-base mb-5 border bg-rose-500/20 border-rose-400/50 text-rose-200';
+                feedbackBox.textContent = `අයියෝ වැරදියි! 😅 නිවැරදි උත්තරය: "${q.options[q.correctIndex]}"`;
+            }
+
+            document.getElementById('score-pill').textContent = `ලකුණු: ${score}`;
+            feedbackBox.classList.remove('hidden');
+
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                nextBtn.textContent = 'ඊළඟ ප්‍රශ්නය ➔';
+            } else {
+                nextBtn.textContent = 'ප්‍රතිඵලය බලන්න 🎉';
+            }
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            showScreen('result');
+            const total = quizQuestions.length;
+            const ratio = score / total;
+
+            document.getElementById('final-score-text').textContent = `ඔයාගේ ලකුණු: ${score} / ${total}`;
+
+            let msg = '';
+            if (ratio >= 0.8) {
+                msg = 'වාව්! ඔයා නම් නියම Best Friend කෙනෙක්! දුලක්ෂ ගැන හැමදේම වගේ දන්නවා. හැමදාම මේ වගේම අපේ යාළුකම තියාගමු! ❤️';
+            } else if (ratio >= 0.5) {
+                msg = 'නියමයි! නරකම නෑ, ඔයා දුලක්ෂ ගැන සෑහෙන්න දන්නවා! අලුත් අවුරුද්දේ තවත් හොඳට එකතු වෙලා විනෝද වෙමු! 😊';
+            } else {
+                msg = 'හපොයි! අලුත් අවුරුද්දේ අපිට තව ගොඩක් වෙලා කතා කරන්නයි, එකට ඇවිදින්න යන්නයි වෙයි වගේ! 😂';
+            }
+
+            document.getElementById('result-message').textContent = msg;
+            startCelebration();
+        }
+
+        /* =========================================================
+           4. EVENT LISTENERS
+           ========================================================= */
+        document.getElementById('start-btn').addEventListener('click', startQuiz);
+        document.getElementById('next-btn').addEventListener('click', nextQuestion);
+        document.getElementById('play-again-btn').addEventListener('click', startQuiz);
+
+        /* =========================================================
+           5. ANIMATED STARS BACKGROUND
+           ========================================================= */
+        const starsCanvas = document.getElementById('stars-canvas');
+        const sCtx = starsCanvas.getContext('2d');
+        const celebCanvas = document.getElementById('celebration-canvas');
+        const cCtx = celebCanvas.getContext('2d');
+        let stars = [];
+
+        function resizeCanvases() {
+            starsCanvas.width = window.innerWidth;
+            starsCanvas.height = window.innerHeight;
+            celebCanvas.width = window.innerWidth;
+            celebCanvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.min(110, Math.floor((window.innerWidth * window.innerHeight) / 9000));
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * starsCanvas.width,
+                    y: Math.random() * starsCanvas.height,
+                    radius: Math.random() * 1.8 + 0.4,
+                    alpha: Math.random(),
+                    delta: (Math.random() * 0.02 + 0.005) * (Math.random() > 0.5 ? 1 : -1),
+                    color: Math.random() > 0.75 ? '#fde047' : '#ffffff'
+                });
+            }
+        }
+
+        function drawStars() {
+            sCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+            for (const st of stars) {
+                st.alpha += st.delta;
+                if (st.alpha <= 0.15 || st.alpha >= 1) st.delta *= -1;
+                sCtx.beginPath();
+                sCtx.arc(st.x, st.y, st.radius, 0, Math.PI * 2);
+                sCtx.fillStyle = st.color;
+                sCtx.globalAlpha = st.alpha;
+                sCtx.fill();
+            }
+            sCtx.globalAlpha = 1;
+            requestAnimationFrame(drawStars);
+        }
+
+        /* =========================================================
+           6. FIREWORKS & CONFETTI CELEBRATION CANVAS
+           ========================================================= */
+        let particles = [];
+        let celebInterval = null;
+        let celebAnimId = null;
+
+        const fireworkColors = ['#ffd700', '#ff4d6d', '#00f5d4', '#ffbe0b', '#a855f7', '#ffffff'];
+
+        function spawnFirework() {
+            const x = Math.random() * (celebCanvas.width * 0.8) + celebCanvas.width * 0.1;
+            const y = Math.random() * (celebCanvas.height * 0.45) + celebCanvas.height * 0.1;
+            const color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+            const count = 42;
+
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 / count) * i;
+                const speed = Math.random() * 4.5 + 1.8;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color,
+                    size: Math.random() * 3 + 1.5,
+                    gravity: 0.06,
+                    type: 'spark'
+                });
+            }
+        }
+
+        function spawnConfettiBurst() {
+            for (let i = 0; i < 65; i++) {
+                particles.push({
+                    x: Math.random() * celebCanvas.width,
+                    y: -20 - Math.random() * 100,
+                    vx: (Math.random() - 0.5) * 3,
+                    vy: Math.random() * 3.5 + 2,
+                    alpha: 1,
+                    color: fireworkColors[Math.floor(Math.random() * fireworkColors.length)],
+                    size: Math.random() * 7 + 4,
+                    gravity: 0.02,
+                    type: 'confetti',
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 8
+                });
+            }
+        }
+
+        function animateCelebration() {
+            cCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+
+                if (p.type === 'spark') {
+                    p.alpha -= 0.015;
+                    cCtx.globalAlpha = Math.max(0, p.alpha);
+                    cCtx.fillStyle = p.color;
+                    cCtx.beginPath();
+                    cCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    cCtx.fill();
+                } else {
+                    p.rotation += p.rotSpeed;
+                    if (p.y > celebCanvas.height + 20) p.alpha = 0;
+                    cCtx.save();
+                    cCtx.translate(p.x, p.y);
+                    cCtx.rotate((p.rotation * Math.PI) / 180);
+                    cCtx.fillStyle = p.color;
+                    cCtx.globalAlpha = 0.9;
+                    cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    cCtx.restore();
+                }
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+            cCtx.globalAlpha = 1;
+
+            if (fireworksActive || particles.length > 0) {
+                celebAnimId = requestAnimationFrame(animateCelebration);
+            }
+        }
+
+        function startCelebration() {
+            fireworksActive = true;
+            spawnFirework();
+            spawnConfettiBurst();
+            clearInterval(celebInterval);
+            celebInterval = setInterval(() => {
+                spawnFirework();
+                if (Math.random() > 0.5) spawnConfettiBurst();
+            }, 1300);
+            if (!celebAnimId) animateCelebration();
+        }
+
+        function stopCelebration() {
+            fireworksActive = false;
+            clearInterval(celebInterval);
+            celebInterval = null;
+            particles = [];
+            if (celebAnimId) {
+                cancelAnimationFrame(celebAnimId);
+                celebAnimId = null;
+            }
+            cCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+        }
+
+        /* =========================================================
+           7. INITIALIZATION
+           ========================================================= */
+        window.addEventListener('resize', resizeCanvases);
+        window.addEventListener('load', () => {
+            resizeCanvases();
+            drawStars();
+        });
+    </script>
+</body>
+</html>
